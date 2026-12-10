@@ -1,0 +1,50 @@
+import dotenv from "dotenv";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.join(__dirname, ".env"), override: true });
+import chalk from "chalk";
+
+import express from "express";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+
+import { connectDB } from "./Utils/DBConnection.js";
+import userRouter from "./routes/user.route.js";
+import diseaseRouter from "./routes/diseaseDiagnosis.route.js";
+import aiChatRouter from "./routes/aiChat.route.js";
+
+let app = express()
+
+// Middlewares
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL,
+    credentials: true,
+  })
+)
+
+app.use(express.json())
+app.use(cookieParser())
+app.use(express.urlencoded({ extended: true }))
+app.use("/public", express.static("public"))
+
+// Routes
+app.use("/api/user", userRouter)
+app.use("/api/disease", diseaseRouter)
+app.use("/api/ai-chat", aiChatRouter)
+
+// Checking route :
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "PlantCare AI Server is running",
+  })
+})
+
+// Starting server
+app.listen(process.env.PORT || 5000, () => {
+  connectDB()
+  console.log(chalk.cyan("Server is running on port " + (process.env.PORT || 5000)))
+})
