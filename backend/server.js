@@ -23,14 +23,24 @@ const allowedOrigins = (process.env.CLIENT_URL || "")
   .map((url) => url.trim().replace(/\/+$/, ""))
   .filter(Boolean);
 
+const isAllowedOrigin = (origin) => {
+  if (!origin) return true;
+  const normalized = origin.replace(/\/+$/, "");
+  if (allowedOrigins.includes(normalized)) return true;
+  if (/^https:\/\/healthcare-ai(-[a-z0-9-]+)?\.onrender\.com$/i.test(normalized)) {
+    return true;
+  }
+  return false;
+};
+
 // Middlewares
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ""))) {
+      if (isAllowedOrigin(origin)) {
         return callback(null, true);
       }
-      return callback(new Error("Not allowed by CORS"));
+      return callback(null, false);
     },
     credentials: true,
   })
