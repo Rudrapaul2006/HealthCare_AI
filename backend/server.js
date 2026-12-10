@@ -27,6 +27,9 @@ const isAllowedOrigin = (origin) => {
   if (!origin) return true;
   const normalized = origin.replace(/\/+$/, "");
   if (allowedOrigins.includes(normalized)) return true;
+  if (/^http:\/\/(localhost|127\.0\.0\.1):(5173|5174)$/i.test(normalized)) {
+    return true;
+  }
   if (/^https:\/\/healthcare-ai(-[a-z0-9-]+)?\.onrender\.com$/i.test(normalized)) {
     return true;
   }
