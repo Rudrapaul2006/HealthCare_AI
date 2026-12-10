@@ -32,13 +32,13 @@ const AuthenticatedHome = () => {
     }
 
     return (
-        <div className="h-screen overflow-hidden bg-slate-50 pt-[72px]">
-            <div className="fixed left-0 right-0 top-0 z-50 h-[72px]">
+        <div className="flex h-dvh flex-col overflow-hidden bg-slate-50">
+            <header className="shrink-0 z-40">
                 <Authenticated_Nav />
-            </div>
+            </header>
 
-            <div className="flex h-[calc(100vh-72px)]">
-                <aside className={`${sidebarOpen ? 'w-30 lg:w-64' : 'w-[60px]'} flex h-full shrink-0 flex-col overflow-hidden border-r border-blue-100 bg-white shadow-sm transition-all duration-300`}>
+            <div className="flex flex-1 min-h-0 overflow-hidden">
+                <aside className={`${sidebarOpen ? 'w-30 lg:w-64' : 'w-[60px]'} flex h-full shrink-0 flex-col overflow-y-auto border-r border-blue-100 bg-white shadow-sm transition-all duration-300`}>
                     <div className="flex justify-end px-3 pb-2 pt-4">
                         <button
                             type="button"
