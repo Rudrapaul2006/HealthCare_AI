@@ -18,11 +18,16 @@ const getUser = () => {
                 if (res.data.success) {
                     dispatch(setUser(res.data.user))
                 } else {
+                    localStorage.removeItem('token')
                     dispatch(setUser(null))
                 }
 
             } catch (error) {
                 console.log(error)
+                if (error?.response?.status === 401) {
+                    localStorage.removeItem('token')
+                }
+                dispatch(setUser(null))
             } finally {
                 dispatch(setLoading(false))
             }

@@ -134,6 +134,9 @@ const Navbar = () => {
       let res = await axios.post(`${import.meta.env.VITE_user_endpoint}/login`, { email: googleData?.user?.email }, { withCredentials: true })
 
       if (res.data.success) {
+        if (res.data.token) {
+          localStorage.setItem('token', res.data.token)
+        }
         toast.success(res.data.message || 'Login Successful')
         dispatch(setUser(res.data.user))
         setAuthMode(null)
@@ -159,6 +162,9 @@ const Navbar = () => {
         { email: googleData.user.email, name: googleData.user.displayName, avatar: googleData.user.photoURL}, { withCredentials: true })
 
       if (res.data.success) {
+        if (res.data.token) {
+          localStorage.setItem('token', res.data.token)
+        }
         toast.success(res.data.message || 'Registration Successful')
         dispatch(setUser(res.data.user))
         setAuthMode(null)

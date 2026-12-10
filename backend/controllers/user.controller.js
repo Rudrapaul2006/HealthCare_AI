@@ -15,6 +15,20 @@ const getCookieOptions = (includeMaxAge = true) => {
 };
 
 
+const createAuthToken = (userId) =>
+  jwt.sign({ id: userId }, process.env.JWT_SECRET, { expiresIn: "7d" });
+
+const sendAuthResponse = (res, statusCode, message, user) => {
+  const token = createAuthToken(user._id);
+  res.cookie("token", token, getCookieOptions());
+  return res.status(statusCode).json({
+    success: true,
+    message,
+    user,
+    token,
+  });
+};
+
 //Register a new user
 //Route   POST ../api/user/register
 export let registerUser = async (req, res) => {
@@ -28,7 +42,8 @@ export let registerUser = async (req, res) => {
       })
     }
 
-    let existingUser = await userModel.findOne({ email })
+    const normalizedEmail = email.trim().toLowerCase()
+    let existingUser = await userModel.findOne({ email: normalizedEmail })
 
     if (existingUser) {
       return res.status(409).json({
@@ -38,22 +53,17 @@ export let registerUser = async (req, res) => {
     }
 
     let newUser = await userModel.create({
-      name,
-      email,
+      name: name.trim(),
+      email: normalizedEmail,
       avatar: avatar || null,
     })
 
-    let token = await jwt.sign({ id: newUser._id }, process.env.JWT_SECRET, {
-      expiresIn: "7d"
-    })
-
-    res.cookie("token", token, getCookieOptions())
-
-    return res.status(201).json({
-      success: true,
-      message: "Account created successfully! Welcome to PlantCare AI",
-      user: newUser
-    })
+    return sendAuthResponse(
+      res,
+      201,
+      "Account created successfully! Welcome to HealthcareAI",
+      newUser
+    )
 
   } catch (error) {
     return res.status(500).json({
@@ -72,12 +82,12 @@ export let loginUser = async (req, res) => {
     if (!email) {
       return res.status(400).json({
         success: false,
-        message: "Please provide  email",
+        message: "Please provide email",
       })
     }
 
-
-    let user = await userModel.findOne({ email })
+    const normalizedEmail = email.trim().toLowerCase()
+    let user = await userModel.findOne({ email: normalizedEmail })
 
     if (!user) {
       return res.status(401).json({
@@ -86,17 +96,7 @@ export let loginUser = async (req, res) => {
       })
     }
 
-    let token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
-      expiresIn: "7d"
-    })
-
-    res.cookie("token", token, getCookieOptions())
-
-    return res.status(200).json({
-      success: true,
-      message: "User logged in successfully",
-      user
-    })
+    return sendAuthResponse(res, 200, "User logged in successfully", user)
 
   } catch (error) {
     return res.status(500).json({
@@ -107,17 +107,9 @@ export let loginUser = async (req, res) => {
 }
 
 //Logout user 
-//Route   POST ../api/user/logout
+//Route   GET ../api/user/logout
 export let logoutUser = async (req, res) => {
   try {
-    let token = req.cookies.token
-    if (!token) {
-      return res.status(400).json({
-        message: "Please provide token",
-        success: false
-      })
-    }
-
     let user = req.user;
     if (!user) {
       return res.status(400).json({
@@ -180,26 +172,17 @@ export let googleAuth = async (req, res) => {
       });
     }
 
-    let user = await userModel.findOne({ email });
+    const normalizedEmail = email.trim().toLowerCase();
+    let user = await userModel.findOne({ email: normalizedEmail });
     if (!user) {
       user = await userModel.create({
-        name: name || "User",
-        email,
+        name: (name && name.trim()) || "User",
+        email: normalizedEmail,
         avatar: avatar || null,
       });
     }
 
-    let token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
-      expiresIn: "7d",
-    });
-
-    res.cookie("token", token, getCookieOptions());
-
-    return res.status(200).json({
-      success: true,
-      message: "Google authentication successful",
-      user,
-    });
+    return sendAuthResponse(res, 200, "Google authentication successful", user);
   } catch (error) {
     return res.status(500).json({
       success: false,

@@ -22,6 +22,7 @@ const AuthenticatedHome = () => {
             let res = await axios.get(`${import.meta.env.VITE_user_endpoint}/logout`, { withCredentials: true })
 
             if (res.data.success) {
+                localStorage.removeItem('token')
                 toast.success(res.data.message)
                 dispatch(setUser(null))
                 navigate('/')

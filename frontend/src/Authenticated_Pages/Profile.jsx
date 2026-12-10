@@ -77,6 +77,7 @@ const Profile = () => {
         { withCredentials: true }
       );
       if (res.data.success) {
+        localStorage.removeItem("token");
         toast.success(res.data.message);
         dispatch(setUser(null));
         navigate("/");
