@@ -16,6 +16,7 @@ import diseaseRouter from "./routes/diseaseDiagnosis.route.js";
 import aiChatRouter from "./routes/aiChat.route.js";
 
 let app = express()
+app.set("trust proxy", 1)
 
 // Middlewares
 app.use(

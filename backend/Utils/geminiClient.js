@@ -15,14 +15,20 @@ const MODEL_CANDIDATES = [
 
 const modelCache = new Map();
 
-export const getGoogleApiKey = () => {
-  let apiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
-  if (!apiKey) {
+export const getGoogleApiKeys = () => {
+  let raw = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
+  if (!raw) {
     dotenv.config({ path: path.join(__dirname, "../.env"), override: true });
-    apiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
+    raw = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
   }
-  return apiKey || null;
+  if (!raw) return [];
+  return raw
+    .split(",")
+    .map((k) => k.trim())
+    .filter(Boolean);
 };
+
+export const getGoogleApiKey = () => getGoogleApiKeys()[0] || null;
 
 const getModelInstance = (modelName, temperature, apiKey) => {
   const cacheKey = `${modelName}:${temperature}:${apiKey}`;
@@ -69,11 +75,11 @@ export const extractTextContent = (content) => {
 };
 
 /**
- * Invoke Gemini with automatic fallback across available models when quota/rate limits hit.
+ * Invoke Gemini with automatic fallback across available models and API keys.
  */
 export const invokeGeminiWithFallback = async (messages, { temperature = 0.2 } = {}) => {
-  const apiKey = getGoogleApiKey();
-  if (!apiKey) {
+  const apiKeys = getGoogleApiKeys();
+  if (apiKeys.length === 0) {
     const err = new Error(
       "Google API key is not configured. Please set GOOGLE_API_KEY in backend/.env."
     );
@@ -83,17 +89,19 @@ export const invokeGeminiWithFallback = async (messages, { temperature = 0.2 } =
 
   let lastError = null;
 
-  for (const modelName of MODEL_CANDIDATES) {
-    try {
-      const llm = getModelInstance(modelName, temperature, apiKey);
-      return await llm.invoke(messages);
-    } catch (error) {
-      lastError = error;
-      if (isRetryableModelError(error)) {
-        console.warn(`Gemini model ${modelName} failed (${error.message?.split("\n")[0]}), trying next model...`);
-        continue;
+  for (const apiKey of apiKeys) {
+    for (const modelName of MODEL_CANDIDATES) {
+      try {
+        const llm = getModelInstance(modelName, temperature, apiKey);
+        return await llm.invoke(messages);
+      } catch (error) {
+        lastError = error;
+        if (isRetryableModelError(error)) {
+          console.warn(`Gemini model ${modelName} failed (${error.message?.split("\n")[0]}), trying next...`);
+          continue;
+        }
+        throw error;
       }
-      throw error;
     }
   }
 

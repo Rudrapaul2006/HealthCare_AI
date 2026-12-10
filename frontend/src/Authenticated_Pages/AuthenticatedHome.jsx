@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Home, Stethoscope, Menu, Bot, User, LogOut } from 'lucide-react'
 import { FaAngleLeft, FaAngleRight } from 'react-icons/fa'
-import Authenticated_Nav from '../Authenticated_NavBar/Authenticated_Nav'
+import Authenticated_Nav from '../Authenticated_Navbar/Authenticated_Nav'
 import axios from 'axios'
 import toast from 'react-hot-toast'
 import { useDispatch } from 'react-redux'

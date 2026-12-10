@@ -11,7 +11,7 @@ export let connectDB = async () => {
     }
 
     await mongoose.connect(process.env.MONGO_URI, {
-      dbName: "PlantCare_AI"
+      dbName: "HealthCare_AI"
     })
 
     console.log(chalk.yellow.bold("MongoDB connected successfully "))
