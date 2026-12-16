@@ -67,6 +67,13 @@ app.get("/", (req, res) => {
   })
 })
 
+app.get("/health", (req, res) => {
+  res.json({
+    success: true,
+    message: "DermaCare AI Server's health is good",
+  })
+})
+
 // Starting server
 app.listen(process.env.PORT || 5000, () => {
   connectDB()
