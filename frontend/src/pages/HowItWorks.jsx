@@ -11,7 +11,7 @@ const steps = [
     icon: UploadCloud,
     title: 'Upload Health Report',
     description:
-      'Upload your health report or enter your health information (Symtoms, Diseases etc) securely in HealthcareAI.',
+      'Upload your health report or enter your health information (Symtoms, Diseases etc) securely in DermaCare AI.',
     content: (
       <div className={cardCls}>
         <p className="mb-3 text-sm font-medium text-blue-800">
@@ -123,7 +123,7 @@ export default function HowItWorks() {
               
 
               <h2 className="mb-3 text-3xl font-bold text-gray-900 md:text-4xl">
-                How <span className="text-blue-700">HealthcareAI</span> works
+                How <span className="text-blue-700">DermaCare AI</span> works
               </h2>
 
               <p className="max-w-md text-gray-500">
@@ -138,7 +138,7 @@ export default function HowItWorks() {
               <div className="absolute right-2 top-1 flex h-44 w-32 rotate-6 flex-col items-center justify-center rounded-[1.4rem] border-4 border-blue-950 bg-white p-2 shadow-xl">
                 <HeartPulse size={54} className="animate-heartbeat text-blue-600" />
                 <p className="mt-2 text-[9px] font-semibold text-blue-700">
-                  HealthcareAI
+                  DermaCare AI
                 </p>
                 <p className="text-[8px] text-gray-400">Health report analysis</p>
               </div>

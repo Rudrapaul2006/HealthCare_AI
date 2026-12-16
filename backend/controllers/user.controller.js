@@ -61,7 +61,7 @@ export let registerUser = async (req, res) => {
     return sendAuthResponse(
       res,
       201,
-      "Account created successfully! Welcome to HealthcareAI",
+      "Account created successfully! Welcome to DermaCare AI",
       newUser
     )
 

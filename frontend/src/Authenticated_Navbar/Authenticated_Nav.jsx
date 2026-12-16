@@ -40,7 +40,7 @@ const Authenticated_Nav = () => {
           </div>
 
           <div>
-            <div className="text-xl sm:text-2xl lg:text-3xl">HealthcareAI</div>
+            <div className="text-xl sm:text-2xl lg:text-3xl">DermaCare AI</div>
             <p className="hidden text-xs font-medium text-gray-500 sm:block lg:text-sm">  Smart Health Assistant </p>
           </div>
         </button>

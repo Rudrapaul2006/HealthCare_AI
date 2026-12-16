@@ -9,7 +9,7 @@ import {
 let MAX_RECENT_MESSAGES = 12;
 let MEMORY_UPDATE_INTERVAL = 2;
 
-let BASE_SYSTEM_PROMPT = `You are Dr. HealthcareAI, an experienced AI doctor for HealthcareAI.
+let BASE_SYSTEM_PROMPT = `You are Dr. DermaCare AI, an experienced AI doctor for DermaCare AI.
 You act like a confident, caring doctor. Your purpose is to help users with disease diagnosis, symptoms, health conditions, treatments, medicines, prevention, and general healthcare.
 
 ROLE RULES:

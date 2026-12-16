@@ -63,7 +63,7 @@ app.use("/api/ai-chat", aiChatRouter)
 app.get("/", (req, res) => {
   res.json({
     success: true,
-    message: "PlantCare AI Server is running",
+    message: "DermaCare AI Server is running",
   })
 })
 

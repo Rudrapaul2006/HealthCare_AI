@@ -93,14 +93,14 @@ let features = [
     icon: MessageCircle,
     title: 'AI Health Assistant',
     description:
-      'Chat with HealthcareAI for general wellness questions and helpful health guidance.',
+      'Chat with DermaCare AI for general wellness questions and helpful health guidance.',
     preview: (
       <div className={`${previewCls} space-y-1`}>
         <p className="text-blue-900">
           <span className="font-medium">You:</span> How can I improve my sleep?
         </p>
         <p className="text-blue-700">
-          <span className="font-medium">HealthcareAI:</span> A regular sleep
+          <span className="font-medium">DermaCare AI:</span> A regular sleep
           schedule, reduced screen time, and relaxation can help...
         </p>
       </div>
@@ -153,7 +153,7 @@ const FeaturesSection = () => {
               </h2>
 
               <p className="max-w-md text-gray-500">
-                HealthcareAI combines intelligent technology with simple health
+                DermaCare AI combines intelligent technology with simple health
                 insights to help you make informed wellness decisions.
               </p>
             </div>

@@ -40,7 +40,7 @@ let AuthModal = ({ mode, onClose, onSwitch, userLogin, googleSignUp }) => {
           </div>
 
           <h2 className="text-xl font-bold text-blue-900">
-            {isLogin ? 'Sign in to HealthcareAI' : 'Sign up for HealthcareAI'}
+            {isLogin ? 'Sign in to DermaCare AI' : 'Sign up for DermaCare AI'}
           </h2>
 
           <p className="text-sm text-gray-500">
@@ -88,7 +88,7 @@ let AuthModal = ({ mode, onClose, onSwitch, userLogin, googleSignUp }) => {
         </p>
 
         <p className="mt-6 text-center text-xs text-gray-400">
-          By continuing, you agree to HealthcareAI&apos;s Terms & Privacy Policy.
+          By continuing, you agree to DermaCare AI&apos;s Terms & Privacy Policy.
         </p>
       </div>
     </div>,
@@ -186,7 +186,7 @@ const Navbar = () => {
           </div>
 
           <div>
-            <div>HealthcareAI</div>
+            <div>DermaCare AI</div>
             <p className="text-xs font-medium text-gray-500 lg:text-sm">
               Smart Health Assistant
             </p>

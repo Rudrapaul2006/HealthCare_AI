@@ -76,7 +76,7 @@ const Home = () => {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto mb-14 max-w-2xl space-y-5 text-center">
               <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-                How HealthcareAI Works
+                How DermaCare AI Works
               </h2>
               <p className="text-base text-gray-600">
                 Get clear health insights in four simple, secure steps.
