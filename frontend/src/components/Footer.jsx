@@ -15,7 +15,7 @@ const Footer = () => {
               </div>
               <div className="flex flex-col">
                 <span className="font-display font-extrabold text-xl text-white tracking-tight leading-none">
-                  LeafCare <span className="text-emerald-400">AI</span>
+                  Dermacare <span className="text-emerald-400">AI</span>
                 </span>
                 <span className="text-[10px] font-medium text-emerald-300/70 tracking-wider uppercase">
                   Plant Health Assistant
