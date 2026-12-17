@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Bell, Shield, Sparkles } from 'lucide-react';
-import { FaGithub, FaTwitter, FaLinkedinIn } from 'react-icons/fa';
+import { FaGithub, FaTwitter, FaLinkedinIn, FaHeartbeat } from 'react-icons/fa';
 
 const Footer = () => {
   return (
@@ -10,8 +10,8 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-blue-900/80">
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="w-10 h-10 rounded-xl bg-blue-900 flex items-center justify-center shadow-md overflow-hidden">
-                <img src="/logo.png" alt="DermaCare AI logo" className="w-full h-full object-contain" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 transition-transform group-hover:scale-105 lg:h-12 lg:w-12">
+                <FaHeartbeat className="text-xl text-white lg:text-2xl" />
               </div>
               <div className="flex flex-col">
                 <span className="font-display font-extrabold text-xl text-white tracking-tight leading-none">
